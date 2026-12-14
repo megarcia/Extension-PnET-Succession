@@ -102,14 +102,19 @@ namespace Landis.Extension.Succession.BiomassPnET
                     OutputLocation = GetLandisLocation(X, Y, MaxX, MaxY);
                 }
                 else
-                    OutputLocation = new Location(int.Parse(site.Value[ParameterNames.Row]), int.Parse(site.Value[ParameterNames.Column]));
+                {
+                    int site_row = int.Parse(site.Value[ParameterNames.Row]);
+                    int site_col = int.Parse(site.Value[ParameterNames.Column]);
+                    PlugIn.ModelCore.UI.WriteLine("Output Site at row " + site_row + " col " + site_col);
+                    OutputLocation = new Location(site_row, site_col);
+                }
                 // Locate output sites by location
                 List<Landis.SpatialModeling.ActiveSite> outputSites = PlugIn.ModelCore.Landscape.Where(localSite => localSite.Location == OutputLocation).ToList();
                 if (outputSites.Count() == 0)
                 {
-                    string msg = "Cannot determine location of " + site.Key;
+                    string msg = "Cannot determine location of " + site.Key + " ";
                     foreach (KeyValuePair<string, string> v in site.Value)
-                        msg += v.Key + " " + v.Value;
+                        msg += v.Key + " " + v.Value + " ";
                     msg += " returned " + OutputLocation;
                     throw new Exception(msg);
                 }
