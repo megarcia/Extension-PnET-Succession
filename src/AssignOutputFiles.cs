@@ -95,10 +95,10 @@ namespace Landis.Extension.Succession.BiomassPnET
                     float MaxX = float.Parse(site.Value[ParameterNames.MapCoordinatesMaxX]);
                     // Get Y border
                     float MaxY = float.Parse(site.Value[ParameterNames.MapCoordinatesMaxY]);
-                    if (Y >= MaxY) 
-                        throw new Exception("Cannot assign output location, Y coordinate " + Y + " should be larger than MaxY" + MaxY);
                     if (X >= MaxX) 
-                        throw new Exception("Cannot assign output location, X coordinate " + X + " should be larger than MaxY" + MaxX);
+                        throw new Exception("Cannot assign output location, X coordinate " + X + " should be less than MaxX" + MaxX);
+                    if (Y >= MaxY) 
+                        throw new Exception("Cannot assign output location, Y coordinate " + Y + " should be less than MaxY" + MaxY);
                     OutputLocation = GetLandisLocation(X, Y, MaxX, MaxY);
                 }
                 else
