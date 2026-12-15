@@ -105,7 +105,7 @@ namespace Landis.Extension.Succession.BiomassPnET
                 {
                     int site_row = int.Parse(site.Value[ParameterNames.Row]);
                     int site_col = int.Parse(site.Value[ParameterNames.Column]);
-                    PlugIn.ModelCore.UI.WriteLine("Establishing PnET-Succession output site " + site.Key + " at row " + site_row + " col " + site_col);
+                    PlugIn.ModelCore.UI.WriteLine("  Establishing PnET-Succession output site " + site.Key + " at row " + site_row + " col " + site_col);
                     OutputLocation = new Location(site_row, site_col);
                 }
                 // Locate output sites by location
