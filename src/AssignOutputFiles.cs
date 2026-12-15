@@ -84,7 +84,7 @@ namespace Landis.Extension.Succession.BiomassPnET
             foreach (KeyValuePair<string, Parameter<string>> site in outputfiles)
             {
                 Location OutputLocation;
-                // If the location parameters are supplied through MapCoordinatesX/MapCoordinatesY
+                // If the location parameters are supplied through map coordinates
                 if (site.Value.ContainsKey(ParameterNames.MapCoordinatesX) && site.Value.ContainsKey(ParameterNames.MapCoordinatesY))
                 {
                     // Get X location
@@ -101,15 +101,15 @@ namespace Landis.Extension.Succession.BiomassPnET
                         throw new Exception("Cannot assign output location, Y coordinate " + Y + " should be less than MaxY" + MaxY);
                     OutputLocation = GetLandisLocation(X, Y, MaxX, MaxY);
                 }
-                else
+                else // If the location parameters are supplied through row + column indices
                 {
                     int site_row = int.Parse(site.Value[ParameterNames.Row]);
                     int site_col = int.Parse(site.Value[ParameterNames.Column]);
-                    PlugIn.ModelCore.UI.WriteLine("Output Site at row " + site_row + " col " + site_col);
+                    PlugIn.ModelCore.UI.WriteLine("Establishing PnET-Succession output site " + site.Key + " at row " + site_row + " col " + site_col);
                     OutputLocation = new Location(site_row, site_col);
                 }
                 // Locate output sites by location
-                List<Landis.SpatialModeling.ActiveSite> outputSites = PlugIn.ModelCore.Landscape.Where(localSite => localSite.Location == OutputLocation).ToList();
+                List<ActiveSite> outputSites = PlugIn.ModelCore.Landscape.Where(localSite => localSite.Location == OutputLocation).ToList();
                 if (outputSites.Count() == 0)
                 {
                     string msg = "Cannot determine location of " + site.Key + " ";
